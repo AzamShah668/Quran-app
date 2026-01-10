@@ -33,25 +33,25 @@ def get_random_verse():
     try:
         conn = get_db_connection()
         cur = conn.cursor()
-        cur.execute('SELECT surah_name, ayah_number, text_arabic, text_english FROM verses ORDER BY RANDOM() LIMIT 1;')
+        # Ensure audio_url is included
+        cur.execute('SELECT surah_name, ayah_number, text_arabic, text_english, audio_url FROM verses ORDER BY RANDOM() LIMIT 1;')
         verse = cur.fetchone()
         cur.close()
         conn.close()
         return jsonify(verse)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
-    
-# Add this new route below your /api/random-verse route
+
 @app.route('/api/surah/<int:surah_no>')
 def get_full_surah(surah_no):
     try:
         conn = get_db_connection()
         cur = conn.cursor()
-        # Fetch all verses for the selected Surah
+        # ADDED audio_url here so the highlight/recital logic works
         cur.execute('''
-            SELECT ayah_number, text_arabic, text_english 
-            FROM verses 
-            WHERE surah_no = %s 
+            SELECT ayah_number, text_arabic, text_english, audio_url
+            FROM verses
+            WHERE surah_no = %s
             ORDER BY ayah_number ASC;
         ''', (surah_no,))
         verses = cur.fetchall()

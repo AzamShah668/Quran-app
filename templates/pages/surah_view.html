@@ -1,8 +1,55 @@
-<div class="container" style="max-width: 900px;">
-    <div class="app-header">
-        <button onclick="loadPage('library')" style="background:none; border:none; color:var(--primary-green); cursor:pointer; font-weight:bold; margin-bottom:15px;">← Back to Library</button>
+<style>
+    .surah-view-container {
+        width: 100% !important;
+        max-width: 1100px !important;
+        margin: 0 auto !important;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+    
+    .audio-wrapper {
+        background: white;
+        padding: 15px 25px;
+        border-radius: 50px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        margin: 20px auto;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        max-width: 600px;
+    }
+
+    audio {
+        flex-grow: 1;
+        height: 35px;
+    }
+
+    /* The 'active' class will be added by JavaScript automatically */
+.display-card.active-verse {
+    border-left: 5px solid var(--primary-green);
+    background-color: #f0fdf4 !important; /* Very light green */
+    transform: scale(1.01);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+    transition: all 0.3s ease;
+}
+
+.active-verse p {
+    color: #000 !important; /* Make text darker when active */
+}
+</style>
+
+<div class="container surah-view-container">
+    <div class="app-header" style="text-align: center;">
+        <button onclick="loadPage('library')" style="background:none; border:none; color:var(--primary-green); cursor:pointer; font-weight:bold; float: left;">← Back</button>
         <h1 id="view-surah-name" class="gradient-text">Loading...</h1>
         <p id="view-surah-meta" style="color: var(--text-gray);">Please wait...</p>
+        
+        <div class="audio-wrapper">
+    <span style="font-size: 0.8rem; color: #666; font-weight: bold;">FULL RECITAL</span>
+    <audio id="full-surah-player" controls>
+        <source src="" type="audio/mpeg">
+    </audio>
+</div>
     </div>
 
     <div id="quran-container" style="display: flex; flex-direction: column; gap: 20px; padding-bottom: 50px;">
@@ -11,8 +58,11 @@
 </div>
 
 <script>
-    // Simply call the function defined in your external JS file
+    // Trigger the external JS logic
     if (window.initSurahViewer) {
         window.initSurahViewer();
+    } else {
+        // Fallback if the JS is still loading
+        setTimeout(() => { if (window.initSurahViewer) window.initSurahViewer(); }, 200);
     }
 </script>
