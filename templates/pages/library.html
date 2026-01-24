@@ -1,9 +1,14 @@
 <div class="container">
-    <div class="app-header">
-        <button onclick="loadPage('dashboard')" style="background:none; border:none; color:var(--primary-green); cursor:pointer; font-weight:bold; margin-bottom:10px;">← Back</button>
-        <h1 class="gradient-text">Quranic Library</h1>
-        <p style="color: var(--text-gray);">Browse 114 Surahs</p>
-    </div>
+   <div class="app-header" style="padding: 40px 20px; text-align: center;">
+    
+    <h1 class="gradient-text" style="font-size: 2.4rem; font-weight: 800; margin: 0 auto; display: inline-block;">
+        Quranic Library
+    </h1>
+    
+    <p style="color: #636e72; margin-top: 10px; font-size: 1rem;">
+        Explore all 114 Surahs
+    </p>
+</div>
 
     <div style="padding: 0 20px 30px 20px; width: 100%; max-width: 600px; margin: 0 auto;">
         <input type="text" id="surahSearch" oninput="window.filterSurahs()" placeholder="Search by name or number..."

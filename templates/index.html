@@ -4,15 +4,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Alpine Spirituals</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
+
+    <div id="main-hamburger" class="hamburger-menu" onclick="toggleSidebar()" style="display: none;">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div id="side-sidebar" class="sidebar-drawer">
+        <div class="sidebar-header">
+            <h3>Alpine Spirituals</h3>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="javascript:void(0)" onclick="loadPage('dashboard'); toggleSidebar();">🏠 Dashboard</a>
+            <a href="javascript:void(0)" onclick="loadPage('profile'); toggleSidebar();">👤 Profile</a>
+            <a href="javascript:void(0)" onclick="loadPage('about'); toggleSidebar();">ℹ️ About Us</a>
+            <hr style="margin: 10px 0; border: 0; border-top: 1px solid #eee;">
+            <a href="/logout">🚪 Logout</a>
+        </nav>
+    </div>
+
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
     <div id="app-viewport"></div>
 
-    <script src="{{ url_for('static', filename='main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
     <script src="{{ url_for('static', filename='pages/login.js') }}"></script>
     <script src="{{ url_for('static', filename='pages/dashboard.js') }}"></script>
-    <script src="/static/pages/surah_viewer.js"></script>
+    <script src="{{ url_for('static', filename='pages/surah_viewer.js') }}"></script>
 </body>
 </html>

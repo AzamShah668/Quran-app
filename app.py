@@ -1,7 +1,7 @@
 from flask import Flask, render_template, jsonify  # Added jsonify
 import psycopg2                                    # Added for Database
 import psycopg2.extras                             # Added for Dictionary support
-
+import os
 app = Flask(__name__)
 
 # --- DATABASE CONFIG ---
@@ -24,8 +24,12 @@ def index():
 
 @app.route('/pages/<page_name>')
 def get_page(page_name):
-    return render_template(f'pages/{page_name}.html')
-
+    template_path = f'pages/{page_name}.html'
+    # Check if the file actually exists before trying to render it
+    if os.path.exists(os.path.join(app.template_folder, template_path)):
+        return render_template(template_path)
+    else:
+        return f"Page {page_name} not found on server", 404
 # --- DATABASE API ROUTE (The new part) ---
 
 @app.route('/api/random-verse')
@@ -60,6 +64,11 @@ def get_full_surah(surah_no):
         return jsonify(verses)
     except Exception as e:
         return jsonify({'error': str(e)}), 500
+
+@app.route('/components/sidebar')
+def get_sidebar():
+    # This looks for templates/components/sidebar.html
+    return render_template('components/sidebar.html')
 
 if __name__ == '__main__':
     app.run(debug=True, host='0.0.0.0', port=5000)
